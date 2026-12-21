@@ -339,7 +339,7 @@ const aw=[
  {r:'1re',en:'1st',g:1,b:T('Robot Performance et Robot Design','Robot Performance and Robot Design'),d:T('FIRST LEGO League, équipe AMT Challengirls (8 filles)','FIRST LEGO League, AMT Challengirls team (8 girls)')},
  {r:'1re',en:'1st',g:1,b:T('Classement national','National ranking'),d:T('Challenge inwi de programmation','inwi coding challenge')},
  {r:'1re',en:'1st',g:1,b:T('Classement régional','Regional ranking'),d:'Super Codeurs'},
- {r:'3e',en:'3rd',b:T("Projet d'innovation, tournoi international","Innovation project, international tournament"),d:T('FIRST LEGO League SuperPowered, Qatar, équipe AMT Challengers','FIRST LEGO League SuperPowered, Qatar, AMT Challengers team')},
+ {r:'3e',en:'3rd',b:T("Projet d'innovation, Championnat arabe de robotique","Innovation project, Arab Robotics Championship"),d:T('FIRST LEGO League SuperPowered, Qatar, équipe AMT Challengers','FIRST LEGO League SuperPowered, Qatar, AMT Challengers team')},
  {r:'Prix',en:'Award',w:1,b:T('Best Coach / Mentor et Rising All-Star','Best Coach / Mentor and Rising All-Star'),d:T('FIRST LEGO League Cargo Connect, équipe AMT Challengers (10 élèves dont 8 filles)','FIRST LEGO League Cargo Connect, AMT Challengers team (10 students, 8 of them girls)')}
 ];
 document.getElementById('awards').innerHTML=aw.map(a=>`<li><div class="rank ${a.g?'gold':''} ${a.w?'w':''}">${T(a.r,a.en)}</div><div><b>${a.b}</b><span class="d">${a.d}</span></div></li>`).join('');
@@ -371,7 +371,7 @@ document.getElementById('edu').innerHTML=[
 ].map(row).join('');
 
 const press=[
- {h:encodeURI('PDF DU 18-05-2023 albayane.pdf'),b:'Al Bayane',s:T('N° 14508, page 11 : la 3e place au tournoi international','No. 14508, page 11: third place at the international tournament')},
+ {h:encodeURI('PDF DU 18-05-2023 albayane.pdf'),b:'Al Bayane',s:T('N° 14508, page 11 : la 3e place au Championnat arabe de robotique','No. 14508, page 11: third place at the Arab Robotics Championship')},
  {h:encodeURI('PDF DU 12-14-05-2023 bayanealyaoume.pdf'),b:'Bayane Al Yaoume',s:T('N° 9763, page 2','No. 9763, page 2')},
  {h:'https://al3omk.com/841835.html',b:'Al3omk',s:T('Article en ligne sur les résultats de l\'équipe','Online article on the team\'s results')},
  {h:'https://www.belpresse.com/regions/426695.html',b:'Belpresse',s:T('Article en ligne, rubrique régions','Online article, regions section')}
