@@ -48,6 +48,7 @@ nav a{text-decoration:none;font-size:15px;opacity:.9;white-space:nowrap;padding:
       <a href="#offre"><span class="fr">Pour les écoles</span><span class="en">For schools</span></a>
       <a href="#parcours"><span class="fr">Parcours</span><span class="en">Career</span></a>
       <a href="#palmares"><span class="fr">Palmarès</span><span class="en">Awards</span></a>
+      <a href="#jury"><span class="fr">Jury</span><span class="en">Jury</span></a>
       <a href="#certifs"><span class="fr">Certifications</span><span class="en">Certifications</span></a>
       <a href="#contact">Contact</a>
     </nav>
@@ -221,6 +222,27 @@ nav a{text-decoration:none;font-size:15px;opacity:.9;white-space:nowrap;padding:
 </section>
 
 <style>
+#jury{background:var(--tint)}
+.jury{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:40px;align-items:center}
+.jury img{width:100%;height:auto;border-radius:10px;display:block}
+.jl{list-style:none;margin:0;padding:0}
+.jl li{padding:18px 0;border-top:1px solid var(--line)}
+.jl .y{font-weight:700;color:var(--red);font-size:15px}
+.jl b{display:block;font-size:18px;margin-top:4px}.jl span.d{color:var(--soft);font-size:15px}
+.jl a{font-size:15px;color:var(--blue);font-weight:700}
+@media(max-width:860px){.jury{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="jury">
+  <div class="wrap">
+    <h2><span class="fr">Jury et reconnaissances</span><span class="en">Jury and recognition</span></h2>
+    <div class="jury">
+      <ul class="jl" id="jl"></ul>
+      <img src="images/jury-aref-2026.jpg" alt="Certificat de reconnaissance de l'AREF Fès-Meknès, membre du jury, mai 2026" width="1170" height="827" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
 #certifs{background:var(--bg)}
 .certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:40px}
 .cert{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
@@ -330,6 +352,10 @@ const certs=[
  {y:T('Juin 2021','Jun 2021'),b:T('Diplôme TIC et éducation','Diploma in ICT and Education'),s:T('Centre maroco-coréen de formation en TIC pour l\'éducation','Moroccan-Korean ICT Training Centre for Education'),f:'14TIC DIPLOME SIMO.jpg'},
  {y:T('Déc. 2020','Dec 2020'),b:'Africa Code Week 2020',s:T('Participation','Participant'),f:'13certi scratch.png'}
 ];
+const jl=[
+ {y:T('Mai 2026','May 2026'),b:T('Membre du jury, festival technologique et robotique des collèges pionniers','Jury member, technology and robotics festival of the pioneer middle schools'),d:T("Académie régionale de l'éducation et de la formation Fès-Meknès, Centre régional Moulay Slimane, Fès","Fès-Meknès Regional Academy of Education and Training, Moulay Slimane Regional Centre, Fès"),f:'jury-aref-2026.jpg'}
+];
+document.getElementById('jl').innerHTML=jl.map(j=>`<li><div class="y">${j.y}</div><b>${j.b}</b><span class="d">${j.d}</span><br>${see(j.f)}</li>`).join('');
 const row=c=>`<div class="cert ${c.k?'key':''}"><div class="y">${c.y}</div><div><b>${c.b}</b><small>${c.s}</small>${see(c.f)}</div></div>`;
 document.getElementById('certs').innerHTML=certs.map(row).join('');
 document.getElementById('edu').innerHTML=[
