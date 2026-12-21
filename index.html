@@ -353,7 +353,8 @@ const certs=[
  {y:T('Déc. 2020','Dec 2020'),b:'Africa Code Week 2020',s:T('Participation','Participant'),f:'13certi scratch.png'}
 ];
 const jl=[
- {y:T('Mai 2026','May 2026'),b:T('Membre du jury, festival technologique et robotique des collèges pionniers','Jury member, technology and robotics festival of the pioneer middle schools'),d:T("Académie régionale de l'éducation et de la formation Fès-Meknès, Centre régional Moulay Slimane, Fès","Fès-Meknès Regional Academy of Education and Training, Moulay Slimane Regional Centre, Fès"),f:'jury-aref-2026.jpg'}
+ {y:T('Mai 2026','May 2026'),b:T('Membre du jury, festival technologique et robotique des collèges pionniers','Jury member, technology and robotics festival of the pioneer middle schools'),d:T("Académie régionale de l'éducation et de la formation Fès-Meknès, Centre régional Moulay Slimane, Fès","Fès-Meknès Regional Academy of Education and Training, Moulay Slimane Regional Centre, Fès"),f:'jury-aref-2026.jpg'},
+ {y:T('Avr. 2026','Apr 2026'),b:T('Participation, 1re Olympiade régionale du drone éducatif','Participant, 1st Regional Educational Drone Olympiad'),d:T("AREF Fès-Meknès et Université Euromed de Fès","Fès-Meknès Regional Academy and Euromed University of Fès"),f:'drone-uemf-2026.jpg'}
 ];
 document.getElementById('jl').innerHTML=jl.map(j=>`<li><div class="y">${j.y}</div><b>${j.b}</b><span class="d">${j.d}</span><br>${see(j.f)}</li>`).join('');
 const row=c=>`<div class="cert ${c.k?'key':''}"><div class="y">${c.y}</div><div><b>${c.b}</b><small>${c.s}</small>${see(c.f)}</div></div>`;
