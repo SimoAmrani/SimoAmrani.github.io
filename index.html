@@ -1,610 +1,362 @@
 <!DOCTYPE html>
-<html class="no-js" lang="fr" >
+<html lang="fr" data-lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio</title>
-	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-	<link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
-    <link rel="stylesheet" href="libs/font-awesome/css/font-awesome.min.css">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/styles.css" rel="stylesheet">
-	<link href="style7.css" rel="stylesheet">
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed El Amrani – robotique éducative</title>
+<meta name="claude:search" content="Portfolio bilingue français-anglais d'un formateur en robotique et informatique éducatives. On y lit son offre pour les écoles, son parcours, le palmarès de ses équipes en compétition, ses certifications et ses coordonnées. Bandeau bleu avec un tapis de compétition quadrillé et le trajet d'un robot. Aussi : CV en ligne, site personnel, page de présentation.">
+<meta name="description" content="Mohamed El Amrani, formateur régional en robotique et informatique éducatives (Fès-Meknès). Clubs de robotique, préparation aux compétitions, formation des enseignants.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan : bleu de Fès en aplat, blanc, rouge des tapis de compétition en accent. Archivo large pour les titres, Atkinson Hyperlegible pour le texte. */
+:root{color-scheme:light dark;--blue:#1d5ba6;--blue-d:#14417a;--red:#e5483e;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#172033,#e8eef7);--soft:light-dark(#5a6576,#a9b6c8);--line:light-dark(#d9e2ee,#24344d);--tint:light-dark(#eef4fb,#15243a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0;font-stretch:112%}
+h2{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700;font-stretch:100%}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.lead{color:var(--soft);max-width:62ch;margin:14px 0 0}
+html[data-lang=fr] .en,html[data-lang=en] .fr{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
+<body>
 
-<body>	
-<!--<select id="langue" onchange="changerLangue()">
-  <option value="fr">Français</option>
-  <option value="en">English</option>
-</select>-->
-	
-    <div id="mobile-menu-open" class="shadow-large">
-        <i class="fa fa-bars" aria-hidden="true"></i>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.mark{font:800 18px/1 Archivo,sans-serif;font-stretch:125%;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.9;white-space:nowrap;padding:10px 0}nav a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.6);border-radius:22px;padding:2px;flex:none}
+.lang button{all:unset;cursor:pointer;font:700 14px/1 "Atkinson Hyperlegible",sans-serif;padding:9px 12px;border-radius:18px;min-width:20px;text-align:center}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+@media(max-width:860px){nav{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">M. El Amrani</a>
+    <nav aria-label="Sections">
+      <a href="#offre"><span class="fr">Pour les écoles</span><span class="en">For schools</span></a>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Career</span></a>
+      <a href="#palmares"><span class="fr">Palmarès</span><span class="en">Awards</span></a>
+      <a href="#certifs"><span class="fr">Certifications</span><span class="en">Certifications</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="btn-fr" aria-pressed="true">FR</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
     </div>
-    <!-- End #mobile-menu-toggle -->
-    <header>
-	   
-        <div id="mobile-menu-close">
-            <span>Close</span> <i class="fa fa-times" aria-hidden="true"></i>
-        </div>
-        <ul id="menu" class="shadow">
-            <li>
-                <a href="#about" data-translate="aboutSection">À Propos de Moi</a>
-            </li>
-            <li>
-                <a href="#experience" data-translate="experienceSection">Expérience Professionnelle</a>
-            </li>
-            <li>
-                <a href="#education" data-translate="educationSection">Éducation</a>
-            </li>
-            <li>
-                <a href="#projects" data-translate="projectsSection">Compétences</a>
-            </li>
-            <li>
-                <a href="#skills" data-translate="skillsSection">Certifications Professionnelles et Annexes</a>
-            </li>
-            <li>
-                <a href="#contact" data-translate="contactSection">Contact</a>
-            </li>
-	
+  </div>
+</header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:.95}
+.role{font:600 clamp(19px,2.2vw,24px)/1.3 Archivo,sans-serif;font-stretch:100%;margin:22px 0 0;max-width:30ch}
+.hero p.intro{margin:18px 0 0;max-width:52ch;color:#dbe7f6}
+.who{display:flex;align-items:center;gap:14px;margin-top:28px}
+.who img{width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.who span{font-size:15px;color:#dbe7f6;line-height:1.4}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.solid{background:#fff;color:var(--blue)}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.mat{width:100%;height:auto;display:block}
+.mat .cell{fill:#2a6cba;stroke:#5c93d4;stroke-width:1.5}
+.mat .coord{fill:#a9c6ea;font:700 15px Archivo,sans-serif}
+.mat .base{fill:#fff;opacity:.16}
+.mat .route{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:drive 3.2s .4s cubic-bezier(.5,0,.3,1) forwards}
+.mat .stop{fill:#fff;stroke:var(--red);stroke-width:5}
+.mat .tag{fill:#fff;font:700 19px Archivo,sans-serif;font-stretch:100%}
+.mat .bot{animation:show .3s 3.4s both}
+@keyframes drive{to{stroke-dashoffset:0}}@keyframes show{from{opacity:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.mat{max-width:520px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Mohamed<br>El Amrani</h1>
+      <p class="role"><span class="fr">Formateur régional en robotique et informatique éducatives</span><span class="en">Regional trainer in educational robotics and computing</span></p>
+      <p class="intro"><span class="fr">J'apprends aux enfants et aux adolescents à construire, programmer et présenter des robots, du primaire au lycée, et je forme les enseignants qui veulent faire de même.</span><span class="en">I teach children and teenagers to build, program and present robots, from primary school to high school, and I train teachers who want to do the same.</span></p>
+      <div class="who">
+        <img src="images/SIMO.jpg" alt="Mohamed El Amrani" width="64" height="64">
+        <span><span class="fr">Taounate, région Fès-Meknès, Maroc</span><span class="en">Taounate, Fès-Meknès region, Morocco</span></span>
+      </div>
+      <div class="ctas">
+        <a class="btn solid" href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
+        <a class="btn" href="#palmares"><span class="fr">Voir le palmarès</span><span class="en">See the awards</span></a>
+      </div>
+    </div>
+    <svg class="mat" viewBox="0 0 640 640" role="img" aria-labelledby="mat-t">
+      <title id="mat-t">Tapis de compétition 7 × 7 sur lequel un robot trace son parcours : Taounate, Fès-Meknès, UM6P, Qatar</title>
+      <g id="grid"></g>
+      <rect class="base" x="40" y="520" width="80" height="80" rx="6"/>
+      <path class="route" d="M80 560 V320 H320 V160 H480 V400 H560"/>
+      <g class="bot">
+        <circle class="stop" cx="80" cy="560" r="12"/><text class="tag" x="104" y="566">Taounate</text>
+        <circle class="stop" cx="320" cy="320" r="12"/><text class="tag" x="236" y="300">Fès-Meknès</text>
+        <circle class="stop" cx="480" cy="160" r="12"/><text class="tag" x="440" y="130">UM6P</text>
+        <rect x="540" y="380" width="40" height="40" rx="8" fill="#fff"/><rect x="549" y="389" width="22" height="10" rx="3" fill="var(--red)"/>
+        <text class="tag" x="530" y="456">Qatar</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+#offre{background:var(--bg)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:3px solid var(--ink)}
+.offer{padding:26px 26px 6px 0;border-right:1px solid var(--line)}
+.offer+.offer{padding-left:26px}.offer:last-child{border-right:0}
+.offer .tagline{display:inline-block;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--red)}
+.offer p{margin:12px 0 0;color:var(--soft)}
+.offer ul{margin:12px 0 0;padding-left:18px;color:var(--soft)}
+@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}.offer,.offer+.offer{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section id="offre">
+  <div class="wrap">
+    <h2><span class="fr">Ce que je propose aux écoles</span><span class="en">What I offer schools</span></h2>
+    <p class="lead"><span class="fr">Trois formules, qui peuvent se combiner, pour les élèves du primaire, du collège et du lycée.</span><span class="en">Three options that can be combined, for primary, middle and high school students.</span></p>
+    <div class="offers">
+      <article class="offer">
+        <span class="tagline"><span class="fr">Compétition</span><span class="en">Competition</span></span>
+        <h3><span class="fr">Préparer une équipe à l'Olympiade régionale de robotique</span><span class="en">Prepare a team for the Regional Robotics Olympiad</span></h3>
+        <p><span class="fr">Une ou plusieurs équipes de deux élèves, dans les catégories primaire, collège ou lycée. Je prépare tout :</span><span class="en">One or more teams of two students, in the primary, middle or high school categories. I handle the whole preparation:</span></p>
+        <ul>
+          <li><span class="fr">construction et programmation du robot</span><span class="en">building and programming the robot</span></li>
+          <li><span class="fr">entraînement sur la piste et stratégie de jeu</span><span class="en">practice on the track and game strategy</span></li>
+          <li><span class="fr">présentation devant le jury</span><span class="en">presentation to the jury</span></li>
         </ul>
-	
-		 
-    </header>
-    <!--End header -->
-
-    <div id="lead">
-        <div id="lead-content">
-            <h1>Mohamed <br/> EL AMRANI</h1>
-            <h2> </h2>
-            <a href="CV MOHAMED EL AMRANI FR.pdf" target="_blank" class="btn-rounded-white">Télécharger le CV</a>
-        </div>
-        <!-- End #lead-content -->
-
-        <div id="lead-overlay"></div>
-
-        <div id="lead-down">
-            <span>
-                <i class="fa fa-chevron-down" aria-hidden="true"></i>
-            </span>
-        </div>
-        <!-- End #lead-down -->
+      </article>
+      <article class="offer">
+        <span class="tagline"><span class="fr">Toute l'année</span><span class="en">All year</span></span>
+        <h3><span class="fr">Un club de robotique et de programmation</span><span class="en">A robotics and coding club</span></h3>
+        <p><span class="fr">Des ateliers réguliers par projets, ouverts à un plus grand nombre d'élèves, en dehors des heures de cours. Le matériel des séances est fourni.</span><span class="en">Regular project-based workshops open to more students, outside class hours. Session equipment is provided.</span></p>
+        <ul>
+          <li>Arduino, ESP32, LEGO SPIKE Prime</li>
+          <li>Scratch, mBlock, Python</li>
+        </ul>
+      </article>
+      <article class="offer">
+        <span class="tagline"><span class="fr">Équipe pédagogique</span><span class="en">Teaching staff</span></span>
+        <h3><span class="fr">Former vos enseignants</span><span class="en">Train your teachers</span></h3>
+        <p><span class="fr">Formation à la robotique éducative, à la programmation et à l'intégration du numérique en classe, ainsi qu'à l'animation de clubs.</span><span class="en">Training in educational robotics, coding and digital tools in the classroom, and in running clubs.</span></p>
+        <ul>
+          <li>STEM, 21CLD</li>
+          <li><span class="fr">animation d'activités parascolaires (formateur CAPA)</span><span class="en">running extracurricular activities (CAPA trainer)</span></li>
+        </ul>
+      </article>
     </div>
-    <!-- End #lead -->
-<div  id="about">
-            <div  class="wrapperIMG">
-		    <div class="imgProfil">
-                <img src="images/SIMO.jpg"  />
-			     </div>
-			     <div class="text_boxIMG">
-                  <h2 class="heading">À Propos de Moi</h2>    
-                  <p>    Enseignant, coach et mentor en robotique éducative, fort de 10 années d'expérience, 
-                         Je me distingue par ma passion pour l’enseignement des sciences, de la robotique et des STEM, ainsi que par mon engagement constant envers la réussite et l’épanouissement des apprenants. Doté d’une patience avérée et d’une forte capacité à interagir avec les enfants et les jeunes, j’ai construit mon parcours autour de l’inspiration, de la motivation et du développement des compétences du XXIᵉ siècle.
+  </div>
+</section>
 
-J’intègre de manière innovante les technologies de l’information et de la communication (TIC), la programmation et la robotique éducative afin d’enrichir l’expérience d’apprentissage et de favoriser l’apprentissage par la pratique. Reconnu comme éducateur STEM, je m’investis activement dans le coaching et le mentoring d’équipes de robotique, notamment dans le cadre de compétitions nationales et internationales, en accompagnant les jeunes dans le jeu de robot, le projet d’innovation, le robot design et les valeurs fondamentales.
+<style>
+#parcours{background:var(--tint)}
+.tl{list-style:none;margin:44px 0 0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:22px 0;border-top:1px solid var(--line)}
+.tl .when{font:700 16px/1.4 Archivo,sans-serif;font-stretch:100%;color:var(--blue)}
+:root:not([data-theme=light]) .tl .when{color:light-dark(var(--blue),#8fb8ea)}
+.tl h3{font-size:19px}.tl p{margin:6px 0 0;color:var(--soft);max-width:64ch}
+.tl .now .when{color:var(--red)}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="parcours">
+  <div class="wrap">
+    <h2><span class="fr">Parcours</span><span class="en">Career</span></h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
 
-Polyvalent et orienté résultats, je veille à guider les apprenants tout en préservant leur autonomie, en développant leur esprit critique, leur créativité, leur travail d’équipe et leur confiance en eux. Je suis pleinement disposé à mettre en avant mon expertise pédagogique et technique afin de contribuer de manière significative à des projets éducatifs innovants en robotique et en STEM.
-                  </p>
-                   </div>
-                   
-            </div>
-         </div>
-
- 
-    <div id="experience" class="background-alt">
-        <h2 class="heading">Expérience Professionnelle</h2>
-        <div id="experience-timeline">
-            <div data-date="Septembre 2017 – Actuel">
-                <h3>Ministère de l'Éducation Nationale, Taounate, Maroc</h3>
-                <h4>Enseignant du Primaire</h4>
-		   <h5> En tant qu'enseignant au sein du Ministère de l'Éducation Nationale, j'ai accompli les responsabilités suivantes :</h5>
-		<ul>
-			<li>Intégration de méthodes d'enseignement innovantes, de ressources et de stratégies pour captiver les élèves et favoriser une compréhension approfondie des sujets.</li>
-               		<li>Utilisation des technologies de l'information et de la communication (TIC) en tant qu'outil essentiel pour créer des expériences d'apprentissage dynamiques et enrichissantes.</li>
-               		<li>Fourniture d'expériences d'apprentissage interactives aux étudiants, démontrant les applications du monde réel des concepts STEM et de la robotique.</li>
-		        <li>Encouragement de la participation des étudiants à des compétitions et défis de robotique,
-			tant au niveau local que national, incluant le FIRST LEGO League (FLL) Challenge, la compétition Minecraft 
-			et la compétition Scratch dans le cadre de l'Africa Code Challenge. Ces événements favorisent le travail d'équipe,
-			l'innovation, la collaboration et la résolution de problèmes du monde réel.</li>
-			<li>Encadrement d'une équipe lors de la compétition FLL Challenge, se qualifiant et remportant la troisième place lors d'un tournoi international.</li>
-		</ul>
-            </div>
-
-            <div data-date="Janvier 2019 – Actuel">
-                <h3>Auto-entrepreneur, Taounate, Maroc</h3>
-                <h4>Enseignant Indépendant en Robotique</h4>
-		    <h5> En tant qu'enseignant indépendant en robotique, j'ai exercé les responsabilités suivantes :</h5>
-		 <ul>
-		        <li>Enseignement de la robotique aux enfants, utilisant des outils éducatifs tels que Spike Prime et Arduino pour enrichir leur compréhension.</li>
-               		<li>Animation de sessions en direct et de tutoriels étape par étape sur l'application de programmation Spike, aidant les élèves à maîtriser ses fonctionnalités.</li>
-               		<li>Fourniture de tutoriels Scratch à des enfants du monde entier et assistance dans leurs projets de robotique.</li>
-			<li>Création de projets de robotique captivants pour les enfants, avec des instructions de montage détaillées, leur permettant de recréer les projets de manière autonome.</li>
-			<li>Proposition de tutoriels Arduino, éduquant les étudiants sur l'utilisation de Mblock pour la programmation Arduino.</li>
-		 </ul>
-            </div>
-
-            <div data-date="Septembre 2020 – Actuel">
-                <h3>Direction Régionale de Taounate, Taounate, Maroc</h3>
-                <h4>Formateur Éducatif</h4>
-		<h5>Au sein de la Direction Régionale de Taounate, j'occupe le poste de formateur éducatif avec les responsabilités suivantes :</h5>
-         <ul>
-		<li>Animation de sessions de formation pour les enseignants et les directeurs d'école, mettant l'accent sur l'utilisation des Technologies de l'Information et de la Communication (TIC) pour un apprentissage efficace.</li>
-		<li>Enseignement de la programmation avec Scratch aux éducateurs, optimisation des outils de bureau pour une efficacité accrue, et intégration du Design d'Apprentissage du 21e siècle (21CLD) dans leurs pratiques pédagogiques.</li>
-		<li>Assistance active aux collègues dans leur transition vers l'enseignement STEM en leur apprenant à créer des plans de cours axés sur les compétences en Science, Technologie, Ingénierie et Mathématiques (STEM).</li>
-		 <li>Mise en avant de mon engagement à doter les éducateurs de méthodes d'enseignement modernes.</li>
-		
-		 </ul>
-            </div>
-
-		  <div data-date="Septembre 2021 – Actuel">
-                <h3>Taounate, Maroc</h3>
-                <h4>Président, Association ‘’la Citoyenneté Numérique’’</h4>
-		<h5>En tant que président de l'Association pour la Citoyenneté Numérique, j'ai dirigé des initiatives de littératie numérique avec les responsabilités suivantes :</h5>
-         <ul>
-		<li>Supervision des initiatives de littératie numérique, offrant des formations aux enseignants, administrateurs et étudiants dans le domaine de la technologie et de l'information.</li>
-		<li>Promotion d'une culture de la créativité dans le domaine numérique, mettant particulièrement l'accent sur la robotique.</li>
-		
-		 </ul>
-            </div>
-        </div>
+<style>
+#palmares{background:var(--bg)}
+.pal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:44px;align-items:start}
+.pal figure{margin:0}.pal img{width:100%;height:auto;border-radius:10px;display:block}
+.pal figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.awards li:first-child{padding-top:0}
+.rank{font:800 30px/1 Archivo,sans-serif;font-stretch:125%;color:var(--soft)}
+.rank.gold{color:var(--red)}.rank.w{font-size:18px;font-stretch:100%;padding-top:6px}
+.awards b{display:block;font-size:17px}.awards span.d{color:var(--soft);font-size:15px}
+@media(max-width:860px){.pal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="palmares">
+  <div class="wrap">
+    <h2><span class="fr">Palmarès des équipes encadrées</span><span class="en">Awards won by teams I coached</span></h2>
+    <p class="lead"><span class="fr">Des équipes d'écoles publiques de Taounate, souvent majoritairement composées de filles.</span><span class="en">Teams from public schools in Taounate, often made up mostly of girls.</span></p>
+    <div class="pal">
+      <ul class="awards" id="awards"></ul>
+      <figure>
+        <img src="images/FLL - 26 Mars 2022 -81A.jpg" alt="L'équipe AMT Challengers sur scène à la FIRST LEGO League, recevant le prix Rising All-Star" width="600" height="400" loading="lazy">
+        <figcaption><span class="fr">L'équipe AMT Challengers reçoit le prix Rising All-Star, FIRST LEGO League Maroc, mars 2022.</span><span class="en">The AMT Challengers team receives the Rising All-Star award, FIRST LEGO League Morocco, March 2022.</span></figcaption>
+      </figure>
     </div>
-    <!-- End #experience -->
+  </div>
+</section>
 
-    <div id="education">
-        <h2 class="heading">Éducation</h2>
-        <div class="education-block">
-            <h3>Faculté des Sciences Dhar El Mahraz –FSDM, Fès, Maroc</h3>
-            <span class="education-date">Juin 2017</span>
-            <h4>Licence Fondamentale en sciences de la matière physique</h4>
-        </div>
-        <!-- End .education-block -->
+<style>
+#outils{background:var(--blue);color:#fff;padding:64px 0}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.tools h3{font-size:16px;color:#bcd3ef;font-stretch:100%;margin-bottom:10px}
+.tools p{margin:0;font-size:17px;line-height:1.7}
+@media(max-width:860px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="outils" aria-label="Outils et langues">
+  <div class="wrap tools">
+    <div><h3><span class="fr">Robotique</span><span class="en">Robotics</span></h3><p>LEGO SPIKE Prime, Pybricks, Arduino, ESP32</p></div>
+    <div><h3><span class="fr">Programmation</span><span class="en">Coding</span></h3><p>Scratch, mBlock, Python, C, C++, C#, HTML, PHP</p></div>
+    <div><h3><span class="fr">Pédagogie</span><span class="en">Teaching</span></h3><p>STEM, 21CLD, <span class="fr">apprentissage par projet</span><span class="en">project-based learning</span>, Microsoft 365, Canva</p></div>
+    <div><h3><span class="fr">Langues</span><span class="en">Languages</span></h3><p><span class="fr">Arabe (maternelle), français, anglais</span><span class="en">Arabic (native), French, English</span></p></div>
+  </div>
+</section>
 
-        <div class="education-block">
-            <h3>Lycée EL Ouahda,Taounate, Maroc</h3>
-            <span class="education-date">Juin 2012</span>
-            <h4>Diplôme d'Études Secondaires - Mathématiques</h4>
-        </div>
-        <!-- End .education-block -->
+<style>
+#certifs{background:var(--bg)}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:40px}
+.cert{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cert .y{font-weight:700;color:var(--soft);font-size:15px}
+.cert b{font-weight:700}.cert small{display:block;color:var(--soft);font-size:15px}
+.cert a{font-size:15px;color:var(--blue);font-weight:700}
+:root:not([data-theme=light]) .cert a{color:light-dark(var(--blue),#8fb8ea)}
+.cert.key b{color:var(--red)}
+.edu{margin-top:56px}
+@media(max-width:860px){.certs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cert{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="certifs">
+  <div class="wrap">
+    <h2><span class="fr">Certifications et diplômes</span><span class="en">Certifications and degrees</span></h2>
+    <div class="certs" id="certs"></div>
+    <h3 class="edu"><span class="fr">Formation universitaire</span><span class="en">Education</span></h3>
+    <div class="certs" id="edu"></div>
+  </div>
+</section>
+
+<style>
+#presse{background:var(--tint)}
+.press{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.press a{display:block;text-decoration:none;padding:20px;border-radius:10px;background:var(--bg);border:1px solid var(--line);min-height:140px}
+.press a:hover{border-color:var(--blue)}
+.press b{display:block;font:700 18px/1.2 Archivo,sans-serif;font-stretch:100%}
+.press span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
+@media(max-width:860px){.press{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.press{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="presse">
+  <div class="wrap">
+    <h2><span class="fr">Dans la presse</span><span class="en">In the press</span></h2>
+    <div class="press" id="press"></div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--blue);color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+#contact p{color:#dbe7f6;max-width:46ch;margin:16px 0 0}
+.ways{list-style:none;margin:0;padding:0}
+.ways li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25);display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.ways span{color:#bcd3ef;font-size:15px}.ways a{font-weight:700;text-decoration:none;overflow-wrap:anywhere}.ways a:hover{text-decoration:underline}
+footer{background:var(--blue-d);color:#bcd3ef;font-size:14px;padding:20px 0}
+@media(max-width:860px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span class="fr">Parlons de votre projet</span><span class="en">Let's talk about your project</span></h2>
+      <p><span class="fr">Un club, une équipe pour l'Olympiade ou une formation pour vos enseignants : écrivez-moi ou appelez-moi, je vous réponds rapidement.</span><span class="en">A club, an Olympiad team or teacher training: write or call me and I will get back to you quickly.</span></p>
     </div>
- </div>
-    <!-- End #education -->
-	<div id="projects" class="background-alt">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h2 class="heading">Compétences</h2>
-                </div>
-                <div style="text-align:left;" class="col-md-8">
-	<ul>
-            <p ><h3>Intégration Avancée de la Technologie:</h3>
-		<ul>
-			<li>Perfectionnement des méthodes pédagogiques par une utilisation avancée de la technologie.</li>
-			<li>
-		Création d'environnements d'apprentissage interactifs et immersifs pour stimuler activement l'engagement des apprenants.
-		</li>
-	</ul>  
-	    </p>
-            <p><h3>Établissement d'un Environnement Propice</h3>
-	<ul><li>Création d'un cadre positif favorisant l'apprentissage et le développement.</li>
-		
-	</ul>  
-	</p>
-	    <p><h3>Leadership Exemplaire d'Équipes</h3>
+    <ul class="ways">
+      <li><span><span class="fr">Téléphone</span><span class="en">Phone</span></span><a href="tel:+212701046945">+212 7 01 04 69 45</a></li>
+      <li><span>E-mail</span><a href="mailto:m.el.amrani.m@gmail.com">m.el.amrani.m@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohamed-el-amrani-510730130/">mohamed-el-amrani</a></li>
+      <li><span>Facebook</span><a href="https://www.facebook.com/M.SiiMohamed">M.SiiMohamed</a></li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Mohamed El Amrani</div></footer>
 
-<ul>
-		<li>Expertise avérée dans la direction d'équipes, particulièrement dans des contextes éducatifs et des projets technologiques, 
-avec une réussite remarquable en tant que coach d'équipes participant à des compétitions aux niveaux régional, national et international</li>
-<li>Démonstration d'une capacité remarquable à inspirer et à motiver les membres de l'équipe, favorisant ainsi l'atteinte d'objectifs 
-	communs dans des environnements compétitifs exigeants.</li>	
-</ul> 
-		
-	    </p>
-		 <p><h3>Conception Innovante de Programmes STEM</h3>
-		<ul><li>Conception de programmes éducatifs axés sur les domaines STEM,
-		visant à susciter la curiosité intellectuelle et à développer des compétences essentielles chez les apprenants.</li></ul>
-		
-		
-	    </p>
-		 <p><h3>Maitrise Avancée des Langages de Programmation</h3>
-			 <ul><li>Expertise approfondie dans l'utilisation de langages tels que C, C++, C#, Python, HTML5, PHP.</li>
-			<li>Développement novateur d'applications et de solutions logicielles, mettant l'accent sur la résolution de problèmes
-				 et l'apprentissage pratique.</li>
-	    </ul> 
-			 </p>
-		
-		 <p><h3>Langues</h3>
-		<ul><li>Arabe : Langue maternelle.</li>
-		<li>Français : Niveau avancé.</li>
-		<li>Anglais : Niveau avancé.</li></ul>
-		
-		
-	    </p>
-                  <p><h3>Logiciels</h3>
-	<ul><li>Excellente maîtrise des outils tels que Excel, Word, PowerPoint, Photoshop, Filmora, Camtasia,
-			  Illustrator, Captivate, Canva, Matlab, Scratch, Mblock, Spike, Studio2.0.</li></ul>
-		          
-		
-	    </p>
-		 <p><h3>Soft Skills</h3>
-		<ul><li>Adaptabilité, Résolution de Problèmes, Travail d'Équipe.</li></ul>
-		
-		
-	    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End #SKILLS -->
+<script>
+{
+const T=(fr,en)=>`<span class="fr">${fr}</span><span class="en">${en??fr}</span>`;
+const img=p=>encodeURI('images/'+p);
 
-    <div id="skills">
-        <h2 class="heading">Certifications Professionnelles et Annexes</h2>
-	    </br>
-	    </br>
-	      <h4 style="text-align:left;" class="heading">Certifications Professionnelles</h4>
-	     <div class="container">
-            <div class="row">
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/1MIEE 2024 SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div style="text-align:left;" class="project-info">
-              <h4 style="text-align:left;">Octobre 2023 </br></br> Microsoft Innovative Educator Expert (MIEE)</h3>
-              <a href="https://sway.office.com/5ykKTafKxnr8Bthb" target="_blank" >Lien vers le dossier de candidature pour le MIEE 2023/2024</a>
-                    </div>
-                    <!-- End .project-info -->
-                </div>
-                <!-- End .project -->
+/* Tapis 7 × 7, comme la piste de l'Olympiade : colonnes A–G, lignes 1–7, base en A1 */
+const g=document.getElementById('grid');let s='';
+for(let r=0;r<7;r++)for(let c=0;c<7;c++)s+=`<rect class="cell" x="${40+c*80}" y="${40+r*80}" width="80" height="80"/>`;
+'ABCDEFG'.split('').forEach((l,i)=>s+=`<text class="coord" x="${74+i*80}" y="28">${l}</text>`);
+for(let r=0;r<7;r++)s+=`<text class="coord" x="12" y="${86+r*80}">${7-r}</text>`;
+g.innerHTML=s;
 
-		      <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/2Certificat EUN AI_EducationSIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                        <p><h4>Avril 2023
-                        
-                  </br>  Certificat en Libération du Pouvoir de l'IA dans l'Éducation
-                    </h4>    </p>
-                    </div>
-                    <!-- End .project-info -->
-                </div>
-                <!-- End .project -->
-		      <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/3Certificat EUN BootcampSIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Novembre 2022
-                      
-               </br>  Bootcamp de la semaine européenne du code 2022</h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		    <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/14TIC DIPLOME SIMO.jpg" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juin 2021
-                      
-               </br>Diplôme en TIC & éducation </br> Centre Maroco-Coréen de   
-Formation en TIC pour l'Éducation
- </h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-			 </div>
-                <!-- End .project -->
-		<div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/4MIE Expert 21.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Septembre 2021
-                      
-               </br> Microsoft Innovative Educator Expert MIEE </h4>
-		<a href="https://sway.office.com/gaqsSP2UCDZpo6CU" target="_blank" >Lien vers le dossier de candidature pour le MIEE 2021/2022</a>
+const tl=[
+ {w:T('Depuis 2025','Since 2025'),now:1,h:T("Animateur de l'atelier informatique et robotique","Robotics and computing workshop leader"),p:T("Établissement d'épanouissement pour l'éducation et la formation de Taounate (Direction provinciale de Taounate, AREF Fès-Meknès). Ateliers pour des élèves du primaire, du collège et du lycée venus des écoles publiques de la province.","Taounate Centre for Education and Development (Taounate Provincial Directorate, Fès-Meknès Regional Academy). Workshops for primary, middle and high school students from the province's public schools.")},
+ {w:'2026',now:1,h:T('Formateur national CAPA','National CAPA trainer'),p:T("Certificat d'Animateur Parascolaire Agréé, dispositif du Ministère de l'Éducation nationale construit sur le modèle du BAFA français. Je forme les animateurs d'activités parascolaires des établissements publics.","Certified Extracurricular Activity Leader programme of the Moroccan Ministry of Education, modelled on the French BAFA. I train extracurricular activity leaders for public schools.")},
+ {w:T('Depuis 2020','Since 2020'),h:T('Formateur provincial et régional','Provincial and regional trainer'),p:T("Formation des enseignants et des directeurs : TIC, Scratch, 21CLD, STEM, robotique éducative, certification Microsoft Office, coordination de clubs.","Training teachers and school heads: ICT, Scratch, 21CLD, STEM, educational robotics, Microsoft Office certification, club coordination.")},
+ {w:T('Depuis 2021','Since 2021'),h:T('Président de l\'association « La Citoyenneté Numérique »','President, Digital Citizenship Association'),p:T("Maison des Jeunes de Rmila, Taounate. Ateliers technologiques, initiation à la robotique pour les jeunes et sensibilisation à la citoyenneté numérique.","Rmila Youth Centre, Taounate. Technology workshops, robotics for young people and digital citizenship awareness.")},
+ {w:'2017 – 2024',h:T('Ancien enseignant de primaire','Former primary school teacher'),p:T("Ministère de l'Éducation nationale, province de Taounate. Intégration des TIC, de la programmation et de la robotique en classe, et premières équipes en compétition.","Ministry of National Education, Taounate province. Bringing ICT, coding and robotics into the classroom, and coaching the first competition teams.")}
+];
+document.getElementById('tl').innerHTML=tl.map(x=>`<li class="${x.now?'now':''}"><div class="when">${x.w}</div><div><h3>${x.h}</h3><p>${x.p}</p></div></li>`).join('');
 
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		
-			<div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/6mos master simo.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br> Microsoft Office Specialist Master (MOS Master)</h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		<div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/7WORD SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br> Microsoft Office Word Expert</h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		 </div>
-                <!-- End .project -->
-	<div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/8OFFICE EXCEL SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br> Microsoft Office Excel Expert
-</h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		 </div>
-                <!-- End .project -->
-		<div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/9PPT SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br>Spécialiste Microsoft Office PowerPoint</h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-			<div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/10ACCESS SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br>Spécialiste Microsoft Office Access </h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		    <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/11WORD EXPERT SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br>Microsoft Office Word Expert
- </h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		    <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/12EXCEL EXPERT SIMO.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Juillet 2021
-                      
-               </br>Microsoft Office Excel Expert
+const aw=[
+ {r:'1re',en:'1st',g:1,b:T("Projet d'innovation, parmi 44 équipes","Innovation project, out of 44 teams"),d:T("FIRST LEGO League Maroc, équipe Peak ProtecGirls (8 filles), 5e au classement général et finale à l'UM6P","FIRST LEGO League Morocco, Peak ProtecGirls team (8 girls), 5th overall and final at UM6P")},
+ {r:'1re',en:'1st',g:1,b:T('Robot Performance et Robot Design','Robot Performance and Robot Design'),d:T('FIRST LEGO League, équipe AMT Challengirls (8 filles)','FIRST LEGO League, AMT Challengirls team (8 girls)')},
+ {r:'1re',en:'1st',g:1,b:T('Classement national','National ranking'),d:T('Challenge inwi de programmation','inwi coding challenge')},
+ {r:'1re',en:'1st',g:1,b:T('Classement régional','Regional ranking'),d:'Super Codeurs'},
+ {r:'3e',en:'3rd',b:T("Projet d'innovation, tournoi international","Innovation project, international tournament"),d:T('FIRST LEGO League SuperPowered, Qatar, équipe AMT Challengers','FIRST LEGO League SuperPowered, Qatar, AMT Challengers team')},
+ {r:'Prix',en:'Award',w:1,b:T('Best Coach / Mentor et Rising All-Star','Best Coach / Mentor and Rising All-Star'),d:T('FIRST LEGO League Cargo Connect, équipe AMT Challengers (10 élèves dont 8 filles)','FIRST LEGO League Cargo Connect, AMT Challengers team (10 students, 8 of them girls)')}
+];
+document.getElementById('awards').innerHTML=aw.map(a=>`<li><div class="rank ${a.g?'gold':''} ${a.w?'w':''}">${T(a.r,a.en)}</div><div><b>${a.b}</b><span class="d">${a.d}</span></div></li>`).join('');
 
- </h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		    <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/5mce simo.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Septembre 2021
-                      
-               </br>  Microsoft Certified Educator (MCE)</h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		     <div style="text-align:left;" class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/13certi scratch.png" />
-                    </div>
-                    <!-- End .project-image -->
-                    <div class="project-info">
-                       <p>   <h4>Décembre 2020
-                      
-               </br>Participation à l'événement "Africa Code Week 2020"
+const see=f=>f?`<a href="${img(f)}">${T('Voir','View')}</a>`:'';
+const certs=[
+ {y:T('Déc. 2026','Dec 2026'),k:1,b:T('Formateur national CAPA','National CAPA trainer'),s:T("Ministère de l'Éducation nationale, avec les CEMÉA et France Éducation International","Ministry of National Education, with CEMÉA and France Éducation International"),f:'capa-formateur.jpg'},
+ {y:'2026',k:1,b:T('Animateur Parascolaire Agréé (CAPA)','Certified Extracurricular Activity Leader (CAPA)'),s:T("Ministère de l'Éducation nationale","Ministry of National Education"),f:'capa-animateur.jpg'},
+ {y:T('Oct. 2023','Oct 2023'),b:'Microsoft Innovative Educator Expert 2023-2024',s:'Microsoft',f:'1MIEE 2024 SIMO.png'},
+ {y:T('Avr. 2023','Apr 2023'),b:T("L'IA dans l'éducation","AI in Education"),s:'European Schoolnet',f:'2Certificat EUN AI_EducationSIMO.png'},
+ {y:T('Nov. 2022','Nov 2022'),b:'EU Code Week Bootcamp 2022',s:'European Schoolnet',f:'3Certificat EUN BootcampSIMO.png'},
+ {y:T('Sept. 2021','Sep 2021'),b:'Microsoft Innovative Educator Expert 2021-2022',s:'Microsoft',f:'4MIE Expert 21.png'},
+ {y:T('Sept. 2021','Sep 2021'),b:'Microsoft Certified Educator (MCE)',s:'Microsoft',f:'5mce simo.png'},
+ {y:T('Juil. 2021','Jul 2021'),b:'Microsoft Office Specialist Master',s:T('Word Expert, Excel Expert, PowerPoint, Access','Word Expert, Excel Expert, PowerPoint, Access'),f:'6mos master simo.png'},
+ {y:T('Juin 2021','Jun 2021'),b:T('Diplôme TIC et éducation','Diploma in ICT and Education'),s:T('Centre maroco-coréen de formation en TIC pour l\'éducation','Moroccan-Korean ICT Training Centre for Education'),f:'14TIC DIPLOME SIMO.jpg'},
+ {y:T('Déc. 2020','Dec 2020'),b:'Africa Code Week 2020',s:T('Participation','Participant'),f:'13certi scratch.png'}
+];
+const row=c=>`<div class="cert ${c.k?'key':''}"><div class="y">${c.y}</div><div><b>${c.b}</b><small>${c.s}</small>${see(c.f)}</div></div>`;
+document.getElementById('certs').innerHTML=certs.map(row).join('');
+document.getElementById('edu').innerHTML=[
+ {y:'2016',b:T('Licence en sciences de la matière physique','Bachelor of Science in Physics'),s:T('Faculté des Sciences Dhar El Mahraz, Fès','Faculty of Sciences Dhar El Mahraz, Fès')},
+ {y:'2012',b:T('Baccalauréat sciences mathématiques','High school diploma in Mathematics'),s:T('Lycée El Ouahda, Taounate','El Ouahda High School, Taounate')}
+].map(row).join('');
 
- </h4>
-                        </p>
-                    </div>
-                    <!-- End .project-info -->
-		</div>
-                <!-- End .project -->
-		
-        	</br>
-	    	</br>
-	      <h4 class="heading">Annexes</h4>
-<link rel="stylesheet" href="style2.css">
-<div class="project shadow-large">
-  <img src="images/press.png">
-  <h4>L'Achievement de Notre Équipe en Compétition Internationale de Robotique</h4>
-	<div class="projectLink shadow-large">
+const press=[
+ {h:encodeURI('PDF DU 18-05-2023 albayane.pdf'),b:'Al Bayane',s:T('N° 14508, page 11 : la 3e place au tournoi international','No. 14508, page 11: third place at the international tournament')},
+ {h:encodeURI('PDF DU 12-14-05-2023 bayanealyaoume.pdf'),b:'Bayane Al Yaoume',s:T('N° 9763, page 2','No. 9763, page 2')},
+ {h:'https://al3omk.com/841835.html',b:'Al3omk',s:T('Article en ligne sur les résultats de l\'équipe','Online article on the team\'s results')},
+ {h:'https://www.belpresse.com/regions/426695.html',b:'Belpresse',s:T('Article en ligne, rubrique régions','Online article, regions section')}
+];
+document.getElementById('press').innerHTML=press.map(p=>`<a href="${p.h}"><b>${p.b}</b><span>${p.s}</span></a>`).join('');
 
-   <p>  J'ai encadré une équipe d'une école publique marocaine qui s'est qualifiée pour la compétition nationale 
-du First Lego League Challenge au Maroc. L'équipe a ensuite remporté une place lors de la compétition internationale, 
-décrochant finalement le 3e prix. 
-	
-
-
-</p> 
-	<p> Source :</p> 
-	<ul>
-         <li>
-<a href="PDF DU 18-05-2023 albayane.pdf" target="_blank">
-	Journal Al Bayane, numéro 14508(page:11)</a>
-        </li>	
- </ul>	
-    </div>	
-</div>
-<div class="project shadow-large">
-
-  <img src="images/FLL - 26 Mars 2022 -81A.jpg">
-  <h4>L'Achievement de Notre Équipe en Compétition nationale de Robotique</h4>
-  
-
-</div>
-<div class="project shadow-large">
-  	<img src="images/PRESS111.jpeg">
-	<img src="images/PRESS333.jpeg">
-	</br>
-	<img src="images/CAP1.png">
-	<img src="images/CAP2 (1).png">
-  <h4>Article de Presse sur les Performances Exceptionnelles de Notre Équipe en Robotique</h4>
- <p>   Notre équipe, distinguée par ses performances remarquables en robotique, attire l'attention des médias. Les compétitions récentes ont été
-	le terrain de démonstration de notre créativité et de notre engagement envers l'excellence technologique.</br>
-	
-
-</p>
-<div class="projectLink shadow-large">
-		<p> Sources :</p> 
-	<ul>
-         <li>
-<a href="https://al3omk.com/841835.html" target="_blank">https://al3omk.com/841835.html</a>
-        </li>	</br>
-        <li>
-<a href="https://www.belpresse.com/regions/426695.html" target="_blank">https://www.belpresse.com/regions/426695.html</a>
-        </li> 	</br>
-
-	 <li>
- <a href="PDF DU 12-14-05-2023 bayanealyaoume.pdf" target="_blank">Journal bayane alyaoume , numéro 9763(page:2)</a>
-        </li>
- </ul>	
-    </div>	
-</div>
-            </div>
-        </div>
-        
-    </div>
-    <!-- End #skills -->
-
-    <div id="contact">
-	<script src="https://kit.fontawesome.com/c32adfdcda.js" crossorigin="anonymous"></script>
-	<link rel="stylesheet" href="./style1.css">
-
-        <h2>Contact</h2>
-	<div class="section-header">
-      <div class="container">
-        <p>Je suis ravie que vous ayez exploré mon portfolio ! N'hésitez pas à me contacter.</p>
-      </div>
-    </div>
-	      <div class="container">
-      <div class="row">
-        
-        <div class="contact-info">
-          <div class="contact-info-item">
-            <div class="contact-info-icon">
-              <i class="fas fa-home"></i>
-            </div>
-            
-            <div class="contact-info-content">
-              <h4>Adresse</h4>
-              <p>Ain Mediouna Taounate <br/>34003</p>
-            </div>
-          </div>
-          
-          <div class="contact-info-item">
-            <div class="contact-info-icon">
-              <i class="fas fa-phone"></i>
-            </div>
-            
-            <div class="contact-info-content">
-              <h4>Numéro de téléphone</h4>
-              <p>+ (212) 663 265 869 </p>
-            </div>
-          </div>
-          
-          <div class="contact-info-item">
-            <div class="contact-info-icon">
-              <i class="fas fa-envelope"></i>
-            </div>
-            
-            <div class="contact-info-content">
-              <h4>Adresse e-mail</h4>
-             <p>m.el.amrani.m@gmail.com</p>
-            </div>
-          </div>
-        </div>
-          </div>
-        <!-- End #contact-form -->
-    </div>
-      </div>
-    <!-- End #contact -->
-
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-5 copyright">
-                    <p>
-                        Copyright &copy; <span id="current-year">2023</span> Mohamed EL Amrani
-                    </p>
-                </div>
-                <div class="col-sm-2 top">
-                    <span id="to-top">
-                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
-                    </span>
-                </div>
-                <div class="col-sm-5 social">
-                    <ul>
-                        <li>
-                            <a href="https://www.linkedin.com/in/mohamed-el-amrani-510730130/" target="_blank"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.facebook.com/M.SiiMohamed" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- End footer -->
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script src="js/scripts.min.js"></script>
-
-
+/* Langue : ?lang=en, #en ou dernier choix mémorisé */
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+ document.getElementById('btn-fr').setAttribute('aria-pressed',l==='fr');document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+ document.title=l==='en'?'Mohamed El Amrani – educational robotics':'Mohamed El Amrani – robotique éducative';
+ try{localStorage.setItem('lang',l)}catch(e){}};
+let start='fr';
+try{start=localStorage.getItem('lang')||start}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')start=q;
+if(location.hash==='#en')start='en';if(location.hash==='#fr')start='fr';
+setLang(start);
+document.getElementById('btn-fr').addEventListener('click',()=>setLang('fr'));
+document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+}
+</script>
 </body>
-
 </html>
