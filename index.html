@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed El Amrani – robotique éducative</title>
 <meta name="claude:search" content="Portfolio bilingue français-anglais d'un formateur en robotique et informatique éducatives. On y lit son offre pour les écoles, son parcours, le palmarès de ses équipes en compétition, ses certifications et ses coordonnées. Bandeau bleu avec un tapis de compétition quadrillé et le trajet d'un robot. Aussi : CV en ligne, site personnel, page de présentation.">
-<meta name="description" content="Mohamed El Amrani, formateur régional en robotique et informatique éducatives (Fès-Meknès). Clubs de robotique, préparation aux compétitions, formation des enseignants.">
+<meta name="description" content="Mohamed El Amrani, encadrant en robotique éducative et en informatique (Fès-Meknès). Clubs de robotique, préparation aux compétitions, formation des enseignants.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +85,7 @@ nav a{text-decoration:none;font-size:15px;opacity:.9;white-space:nowrap;padding:
   <div class="wrap">
     <div>
       <h1>Mohamed<br>El Amrani</h1>
-      <p class="role"><span class="fr">Formateur régional en robotique et informatique éducatives</span><span class="en">Regional trainer in educational robotics and computing</span></p>
+      <p class="role"><span class="fr">Encadrant en robotique éducative et en informatique</span><span class="en">Educational robotics and computing instructor</span></p>
       <p class="intro"><span class="fr">J'apprends aux enfants et aux adolescents à construire, programmer et présenter des robots, du primaire au lycée, et je forme les enseignants qui veulent faire de même.</span><span class="en">I teach children and teenagers to build, program and present robots, from primary school to high school, and I train teachers who want to do the same.</span></p>
       <div class="who">
         <img src="images/SIMO.jpg" alt="Mohamed El Amrani" width="64" height="64">
@@ -129,8 +129,8 @@ nav a{text-decoration:none;font-size:15px;opacity:.9;white-space:nowrap;padding:
     <div class="offers">
       <article class="offer">
         <span class="tagline"><span class="fr">Compétition</span><span class="en">Competition</span></span>
-        <h3><span class="fr">Préparer une équipe à l'Olympiade régionale de robotique</span><span class="en">Prepare a team for the Regional Robotics Olympiad</span></h3>
-        <p><span class="fr">Une ou plusieurs équipes de deux élèves, dans les catégories primaire, collège ou lycée. Je prépare tout :</span><span class="en">One or more teams of two students, in the primary, middle or high school categories. I handle the whole preparation:</span></p>
+        <h3><span class="fr">Accompagner une équipe en compétition</span><span class="en">Coach a competition team</span></h3>
+        <p><span class="fr">Une ou plusieurs équipes, du primaire au lycée, préparées de bout en bout pour une compétition de robotique :</span><span class="en">One or more teams, from primary to high school, prepared from start to finish for a robotics competition:</span></p>
         <ul>
           <li><span class="fr">construction et programmation du robot</span><span class="en">building and programming the robot</span></li>
           <li><span class="fr">entraînement sur la piste et stratégie de jeu</span><span class="en">practice on the track and game strategy</span></li>
@@ -272,8 +272,8 @@ footer{background:var(--blue-d);color:#bcd3ef;font-size:14px;padding:20px 0}
 <section id="contact">
   <div class="wrap">
     <div>
-      <h2><span class="fr">Parlons de votre projet</span><span class="en">Let's talk about your project</span></h2>
-      <p><span class="fr">Un club, une équipe pour l'Olympiade ou une formation pour vos enseignants : écrivez-moi ou appelez-moi, je vous réponds rapidement.</span><span class="en">A club, an Olympiad team or teacher training: write or call me and I will get back to you quickly.</span></p>
+      <h2><span class="fr">Travaillons ensemble</span><span class="en">Let's work together</span></h2>
+      <p><span class="fr">Encadrer vos élèves, former vos enseignants, accompagner une équipe en compétition ou un projet technologique : écrivez-moi ou appelez-moi pour en parler.</span><span class="en">Working with your students, training your teachers, coaching a competition team or supporting a technology project: write or call me to talk it over.</span></p>
     </div>
     <ul class="ways">
       <li><span><span class="fr">Téléphone</span><span class="en">Phone</span></span><a href="tel:+212701046945">+212 7 01 04 69 45</a></li>
@@ -290,7 +290,7 @@ footer{background:var(--blue-d);color:#bcd3ef;font-size:14px;padding:20px 0}
 const T=(fr,en)=>`<span class="fr">${fr}</span><span class="en">${en??fr}</span>`;
 const img=p=>encodeURI('images/'+p);
 
-/* Tapis 7 × 7, comme la piste de l'Olympiade : colonnes A–G, lignes 1–7, base en A1 */
+/* Tapis de compétition 7 × 7 : colonnes A–G, lignes 1–7, base en A1 */
 const g=document.getElementById('grid');let s='';
 for(let r=0;r<7;r++)for(let c=0;c<7;c++)s+=`<rect class="cell" x="${40+c*80}" y="${40+r*80}" width="80" height="80"/>`;
 'ABCDEFG'.split('').forEach((l,i)=>s+=`<text class="coord" x="${74+i*80}" y="28">${l}</text>`);
@@ -298,7 +298,7 @@ for(let r=0;r<7;r++)s+=`<text class="coord" x="12" y="${86+r*80}">${7-r}</text>`
 g.innerHTML=s;
 
 const tl=[
- {w:T('Depuis 2025','Since 2025'),now:1,h:T("Animateur de l'atelier informatique et robotique","Robotics and computing workshop leader"),p:T("Établissement d'épanouissement pour l'éducation et la formation de Taounate (Direction provinciale de Taounate, AREF Fès-Meknès). Ateliers pour des élèves du primaire, du collège et du lycée venus des écoles publiques de la province.","Taounate Centre for Education and Development (Taounate Provincial Directorate, Fès-Meknès Regional Academy). Workshops for primary, middle and high school students from the province's public schools.")},
+ {w:T('Depuis 2025','Since 2025'),now:1,h:T("Encadrant en robotique et informatique","Robotics and computing instructor"),p:T("Établissement d'épanouissement pour l'éducation et la formation de Taounate (Direction provinciale de Taounate, AREF Fès-Meknès). Ateliers pour des élèves du primaire, du collège et du lycée venus des écoles publiques de la province.","Taounate Centre for Education and Development (Taounate Provincial Directorate, Fès-Meknès Regional Academy). Workshops for primary, middle and high school students from the province's public schools.")},
  {w:'2026',now:1,h:T('Formateur national CAPA','National CAPA trainer'),p:T("Certificat d'Animateur Parascolaire Agréé, dispositif du Ministère de l'Éducation nationale construit sur le modèle du BAFA français. Je forme les animateurs d'activités parascolaires des établissements publics.","Certified Extracurricular Activity Leader programme of the Moroccan Ministry of Education, modelled on the French BAFA. I train extracurricular activity leaders for public schools.")},
  {w:T('Depuis 2020','Since 2020'),h:T('Formateur provincial et régional','Provincial and regional trainer'),p:T("Formation des enseignants et des directeurs : TIC, Scratch, 21CLD, STEM, robotique éducative, certification Microsoft Office, coordination de clubs.","Training teachers and school heads: ICT, Scratch, 21CLD, STEM, educational robotics, Microsoft Office certification, club coordination.")},
  {w:T('Depuis 2021','Since 2021'),h:T('Président de l\'association « La Citoyenneté Numérique »','President, Digital Citizenship Association'),p:T("Maison des Jeunes de Rmila, Taounate. Ateliers technologiques, initiation à la robotique pour les jeunes et sensibilisation à la citoyenneté numérique.","Rmila Youth Centre, Taounate. Technology workshops, robotics for young people and digital citizenship awareness.")},
