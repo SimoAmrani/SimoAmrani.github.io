@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصروف الأسرة</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#202226);--ink:light-dark(#111,#f3f3f3);--dim:light-dark(#55585e,#a9adb5);--line:light-dark(#c9cbd0,#3a3d43);--hot:light-dark(#c93a00,#ff7a40);--mark:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:14px 16px 110px}
+h1{font-size:19px;margin:0}h2{font-size:18px;margin:26px 0 8px}
+p{margin:6px 0}.dim{color:var(--dim);font-size:15px}.neg{color:var(--hot)}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:1px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
+.step{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.step button{width:52px;height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:22px}
+.step button:disabled{opacity:.35}.step b{text-align:center}
+.big{font-size:clamp(48px,17vw,76px);font-weight:700;line-height:1.1;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ink)}.bar.over i{background:var(--mark)}
+label{display:grid;grid-template-columns:1fr 140px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+label small{display:block;color:var(--dim);font-size:14px}label small.neg{color:var(--hot)}
+label input{width:100%;height:50px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:20px;direction:ltr;text-align:right}
+label input.bad{border:2px solid var(--mark)}
+.act{min-height:50px;border:0;border-radius:10px;background:#111;color:#fff;padding:0 18px;margin:12px 0 0;margin-inline-end:8px;font-weight:700}
+.act.alt{background:none;color:inherit;border:1px solid var(--line);font-weight:400}
+@media(prefers-color-scheme:dark){.act:not(.alt){background:#f3f3f3;color:#111}}
+.wide{display:block;border:0;padding-bottom:0}.wide input,textarea{width:100%!important;margin-top:6px}
+textarea{font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;height:90px;direction:ltr}
+.rows>*{display:flex;justify-content:space-between;gap:10px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;min-height:46px}
+.rows .sum{font-weight:700;border-bottom:0}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+#msg{background:var(--mark);color:#111;padding:10px 14px;border-radius:10px;margin:10px 0}
+#msg button{border:1px solid #111;background:none;color:#111;border-radius:8px;min-height:44px;padding:0 14px;margin-inline-start:8px}
+nav{position:fixed;inset:auto 0 0;background:#111;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:140px;height:62px;border:0;background:none;color:#c8cace;border-top:4px solid transparent}
+nav button[aria-current=page]{color:#fff;font-weight:700;border-color:var(--mark)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>مصروف الأسرة</h1><span id="status" class="dim" role="status"></span></div>
+<div id="msg" hidden></div>
+<button id="install" class="act" hidden>تثبيت التطبيق على الهاتف</button>
+<div id="app">
+
+<section id="v-week">
+<div class="step"><button id="w-prev" aria-label="الأسبوع السابق">→</button><b id="w-name"></b><button id="w-next" aria-label="الأسبوع التالي">←</button></div>
+<div class="dim" id="w-cap"></div>
+<div class="big" id="w-left"></div>
+<div class="bar" id="w-bar"><i></i></div>
+<p class="dim" id="w-note"></p>
+<label for="w-food"><span>المصاريف الأسبوعية<small>التغذية، المنزل، الرضيع</small></span><input id="w-food" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<h2>مصروف الجيب هذا الأسبوع</h2>
+<label for="w-pocket"><span>الزوج<small id="w-p1"></small></span><input id="w-pocket" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label for="w-pocketW"><span>الزوجة<small id="w-p2"></small></span><input id="w-pocketW" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<h2>أسابيع هذا الشهر</h2>
+<div class="rows" id="w-list"></div>
+</section>
+
+<section id="v-month" hidden>
+<div class="step"><button id="m-prev" aria-label="الشهر السابق">→</button><b id="m-name"></b><button id="m-next" aria-label="الشهر التالي">←</button></div>
+<div class="dim">المتوقع أن يبقى للادخار</div>
+<div class="big" id="m-left"></div>
+<p class="dim" id="m-note"></p>
+<label for="m-gas"><span>الغازوال<small id="m-gplan"></small></span><input id="m-gas" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label for="m-bills"><span>الفواتير<small id="m-bplan"></small></span><input id="m-bills" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label for="m-help"><span>المساعدة المنزلية<small id="m-hplan"></small></span><input id="m-help" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label for="m-carx"><span>مصاريف السيارة الأخرى<small id="m-cfund"></small></span><input id="m-carx" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label for="m-other"><span>العيد والعلاج والملابس<small id="m-ofund"></small></span><input id="m-other" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label for="m-saved"><span>ما حولتموه للادخار<small>المبلغ الفعلي</small></span><input id="m-saved" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<h2>حساب الشهر</h2>
+<div class="rows" id="m-list"></div>
+</section>
+
+<section id="v-save" hidden>
+<p class="dim" style="margin-top:16px">مجموع الادخار حتى الآن</p>
+<div class="big" id="s-total"></div>
+<p class="dim" id="s-note"></p>
+<h2>حسب الشهر</h2>
+<div class="rows" id="s-list"></div>
+</section>
+
+<section id="v-set" hidden>
+<h2>الإعدادات</h2>
+<div id="set-list"></div>
+<h2>المزامنة مع Google Sheet</h2>
+<p class="dim" id="c-state"></p>
+<div id="c-form">
+<label class="wide" for="c-url"><span>رابط السكريبت<small>ينتهي بـ /exec</small></span><input id="c-url" type="url" autocomplete="off"></label>
+<label class="wide" for="c-code"><span>الرمز السري<small>8 أحرف على الأقل. أول رمز تكتبه يصبح رمز الجدول.</small></span><input id="c-code" type="password" autocomplete="off"></label>
+<button class="act" id="c-go">ربط</button></div>
+<button class="act alt" id="c-off" hidden>إلغاء الربط على هذا الهاتف</button>
+<h2>نسخة احتياطية</h2>
+<label class="wide" for="b-text"><span>إعدادات أو نسخة محفوظة<small>الصقها هنا ثم اضغط استيراد</small></span></label>
+<textarea id="b-text" autocomplete="off"></textarea>
+<button class="act" id="b-in">استيراد</button><button class="act alt" id="b-out">نسخ بياناتي</button>
+<p class="dim" id="b-msg" role="status"></p>
+</section>
+</div>
+</main>
+<nav id="nav"><button data-v="week">الأسبوع</button><button data-v="month">الشهر</button><button data-v="save">الادخار</button><button data-v="set">الإعدادات</button></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const MN=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+const FIRST='2027-01-04', LAST='2031-12-29';
+// No amounts live in this public file: each household enters its own in the settings.
+const DEF={income:0,limit:0,pocket:0,pocketW:0,help:0,gas:0,bills:0,family:0,car:0,carEnd:'',loan:0,loanEnd:'',carFund:0,otherFund:0,start:0,emergency:0};
+const TEXT=['carEnd','loanEnd'];
+const FIELDS=[['income','دخل الأسرة'],['car','قرض السيارة'],['carEnd','آخر قسط للسيارة','مثال: 2030-08'],['loan','القرض الثاني'],['loanEnd','آخر قسط للقرض الثاني','مثال: 2030-08'],['family','مساعدة العائلة'],['help','المساعدة المنزلية','شهريا'],['pocket','مصروف جيب الزوج','شهريا'],['pocketW','مصروف جيب الزوجة','شهريا'],['limit','الحد الأسبوعي','التغذية، المنزل، الرضيع'],['gas','الغازوال','شهريا'],['bills','الفواتير','شهريا'],['carFund','صندوق السيارة','التأمين، الضريبة، الصيانة'],['otherFund','صندوق المناسبات','العيد، العلاج، الملابس'],['start','الادخار عند البداية'],['emergency','رصيد الطوارئ']];
+
+const S={weeks:{},months:{},settings:{}};
+let view='week', week, month;
+
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const date=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c||1)};
+const addDays=(s,n)=>{const d=date(s);d.setDate(d.getDate()+n);return iso(d)};
+const addMonth=(m,n)=>{const d=date(m);d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+const mName=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
+const dName=s=>+s.slice(8)+' '+MN[+s.slice(5,7)-1];
+const fmt=n=>{const r=Math.round(n*100)/100;return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US')};
+const cfg=()=>({...DEF,...S.settings});
+const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+// null = blank, NaN = not a number
+function parse(t){
+  t=t.trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/٫/g,'.').replace(/[\s٬]/g,'').replace(/,(?=\d{3}(\D|$))/g,'').replace(',','.');
+  return t===''?null:/^\d+(\.\d*)?$|^\.\d+$/.test(t)?+t:NaN;
+}
+const weeksOf=m=>{const r=[];let d=date(m);d.setDate(1+(8-d.getDay())%7);for(;iso(d).slice(0,7)===m;d.setDate(d.getDate()+7))r.push(iso(d));return r};
+
+// Overspending is a debt carried to the next week. A week with no entry passes it on unchanged.
+function calc(target){
+  const c=cfg();let debt=0;
+  for(let w=FIRST;;w=addDays(w,7)){
+    const f=num((S.weeks[w]||{}).food),entered=f!==null;
+    const spent=f||0, cap=c.limit+debt, left=cap-spent;
+    if(w>=target)return{cap,debt,spent,left,entered};
+    if(entered)debt=Math.min(0,left);
+  }
+}
+// Pocket money is a monthly allowance. What is unspent counts as saved once every week of the month has an entry.
+function pocketOf(m,k){
+  const ws=weeksOf(m).map(w=>S.weeks[w]||{}),plan=cfg()[k];
+  const spent=ws.reduce((a,x)=>a+(num(x[k])||0),0), closed=ws.every(x=>num(x.food)!==null||num(x.pocket)!==null||num(x.pocketW)!==null);
+  return{plan,spent,left:plan-spent,counted:closed?spent:Math.max(plan,spent)};
+}
+// A fund gets its amount every month from January 2027; real costs come out of it.
+function fund(m,plan,k){let n=0;for(let i='2027-01';i<=m;i=addMonth(i,1))n+=cfg()[plan]-(num((S.months[i]||{})[k])||0);return n}
+function monthCalc(m){
+  const c=cfg(),x=S.months[m]||{};
+  const car=!c.carEnd||m<=c.carEnd?c.car:0, loan=!c.loanEnd||m<=c.loanEnd?c.loan:0;
+  let done=0,plan=0;
+  for(const w of weeksOf(m)){const r=calc(w);// a planned week right after an entered one already has the overspending taken off
+    if(r.entered)done+=r.spent;else plan+=w>FIRST&&calc(addDays(w,-7)).entered?Math.max(0,r.cap):c.limit}
+  const gas=num(x.gas)??c.gas, bills=num(x.bills)??c.bills;
+  const help=num(x.help)??c.help, p1=pocketOf(m,'pocket').counted, p2=pocketOf(m,'pocketW').counted;
+  const left=c.income-car-loan-c.family-help-p1-p2-c.carFund-c.otherFund-gas-bills-done-plan;
+  const target=c.income-car-loan-c.family-c.help-c.pocket-c.pocketW-c.carFund-c.otherFund-c.gas-c.bills-c.limit*52/12;
+  return{car,loan,done,plan,gas,bills,help,p1,p2,left,target:Math.round(target)};
+}
+
+function row(a,b,cls,click){
+  const e=document.createElement(click?'button':'div');if(cls)e.className=cls;
+  const s=document.createElement('span'),n=document.createElement('span');s.textContent=a;n.textContent=b;n.className='num'+(b.startsWith('−')&&cls!=='minus'?' neg':'');
+  e.append(s,n);if(click)e.onclick=click;return e;
+}
+function put(id,v){const e=$(id);if(document.activeElement!==e){e.value=v==null?'':v;e.classList.remove('bad')}}
+function big(id,n){$(id).textContent=fmt(n);$(id).classList.toggle('neg',n<0)}
+
+function draw(){
+  const c=cfg();
+  for(const v of['week','month','save','set'])$('v-'+v).hidden=v!==view;
+  for(const b of $('nav').children)b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(view==='week'){
+    const r=calc(week),x=S.weeks[week]||{};
+    $('w-name').textContent='من '+dName(week)+' إلى '+dName(addDays(week,6));
+    $('w-prev').disabled=week<=FIRST;$('w-next').disabled=week>=LAST;
+    $('w-cap').textContent='الباقي من '+fmt(r.cap)+' درهم';
+    big('w-left',r.left);
+    $('w-bar').classList.toggle('over',r.left<0);
+    $('w-bar').firstElementChild.style.width=(r.cap>0?Math.min(100,r.spent/r.cap*100):100)+'%';
+    $('w-note').textContent=!c.limit?'ابدؤوا بكتابة الحد الأسبوعي والمبالغ في الإعدادات.':(r.debt<0?'خصمنا '+fmt(-r.debt)+' درهم بسبب تجاوز سابق. ':'')+(r.left<0?'تجاوزتم الحد. سيخصم '+fmt(-r.left)+' درهم من الأسبوع القادم.':'');
+    for(const[id,k]of[['w-p1','pocket'],['w-p2','pocketW']]){const q=pocketOf(week.slice(0,7),k);$(id).textContent=q.left<0?'تجاوز '+fmt(-q.left)+' هذا الشهر':'الباقي هذا الشهر '+fmt(q.left)+' من '+fmt(q.plan);$(id).classList.toggle('neg',q.left<0)}
+    put('w-food',x.food);put('w-pocket',x.pocket);put('w-pocketW',x.pocketW);
+    $('w-list').replaceChildren(...weeksOf(week.slice(0,7)).map(w=>{const q=calc(w);return row(dName(w)+(w===week?' (المعروض)':''),q.entered?fmt(q.left):'لم يسجل','',()=>{flush();week=w;draw();scrollTo(0,0)})}));
+  }
+  if(view==='month'){
+    const r=monthCalc(month),x=S.months[month]||{};
+    $('m-name').textContent=mName(month);
+    $('m-prev').disabled=month<='2027-01';$('m-next').disabled=month>='2031-12';
+    big('m-left',r.left);
+    $('m-note').textContent='المتوسط الشهري المخطط '+fmt(r.target)+' درهم. الخانات الفارغة تحسب بالمبلغ المخطط.';
+    $('m-gplan').textContent='المخطط '+fmt(c.gas);$('m-bplan').textContent='المخطط '+fmt(c.bills);
+    $('m-hplan').textContent='المخطط '+fmt(c.help);
+    for(const[id,p,k]of[['m-cfund','carFund','carx'],['m-ofund','otherFund','other']]){const n=fund(month,p,k);$(id).textContent=n<0?'الصندوق ناقص '+fmt(-n):'في الصندوق '+fmt(n);$(id).classList.toggle('neg',n<0)}
+    put('m-help',x.help);put('m-carx',x.carx);put('m-other',x.other);put('m-gas',x.gas);put('m-bills',x.bills);put('m-saved',x.saved);
+    const l=[['الدخل',c.income],['مجموع القروض',-r.car-r.loan],['مساعدة العائلة',-c.family],['المساعدة المنزلية',-r.help],['مصروف جيب الزوج',-r.p1],['مصروف جيب الزوجة',-r.p2],['الغازوال',-r.gas],['الفواتير',-r.bills],['صندوق السيارة',-c.carFund],['صندوق المناسبات',-c.otherFund],['الأسابيع المسجلة',-r.done],['الأسابيع غير المسجلة (مخطط)',-r.plan]];
+    $('m-list').replaceChildren(...l.filter(a=>a[1]).map(a=>row(a[0],fmt(a[1]),'minus')),row('الباقي للادخار',fmt(r.left),'sum'));
+  }
+  if(view==='save'){
+    const ms=Object.keys(S.months).filter(m=>num(S.months[m].saved)!==null).sort();
+    const sum=ms.reduce((a,m)=>a+S.months[m].saved,0);
+    big('s-total',c.start+sum);
+    $('s-note').textContent='يشمل '+fmt(c.start)+' درهم عند البداية. الطوارئ منفصلة: '+fmt(c.emergency)+' درهم.';
+    $('s-list').replaceChildren(...(ms.length?ms.reverse().map(m=>row(mName(m),fmt(S.months[m].saved),'',()=>{month=m;view='month';draw()})):[Object.assign(document.createElement('p'),{className:'dim',textContent:'سجلوا أول تحويل في صفحة الشهر.'})]));
+  }
+  if(view==='set')for(const[k]of FIELDS)put('set-'+k,c[k])
+}
+
+/* ---- storage: everything is on the phone; the Sheet, if connected, is synced ---- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('masrouf-'+k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem('masrouf-'+k,JSON.stringify(v));return true}catch{warn('تعذر الحفظ على الهاتف.');return false}};
+let conn=load('conn',null), queue=load('queue',[]), busy=false, timer=0;   // queue: [kind,id,field,value]
+Object.assign(S,load('state',{}));
+function status(t){$('status').textContent=t}
+function warn(t,retry){const m=$('msg');m.hidden=!t;m.textContent=t||'';if(retry){const b=document.createElement('button');b.textContent='إعادة المحاولة';b.onclick=retry;m.append(b)}}
+function setField(o,[kind,id,f,v]){
+  const d=kind==='settings'?o.settings:(o[kind][id]??={});
+  if(v===null)delete d[f];else d[f]=v;
+}
+function change(...c){
+  setField(S,c);const ok=store('state',S);
+  if(conn){queue=queue.filter(q=>q[0]!==c[0]||q[1]!==c[1]||q[2]!==c[2]);queue.push(c);store('queue',queue);clearTimeout(timer);timer=setTimeout(flush,900)}
+  if(ok)status(conn?'محفوظ على الهاتف':'تم الحفظ');
+}
+async function call(c,changes){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+  try{
+    const res=await fetch(c.url,{method:'POST',body:JSON.stringify({code:c.code,changes}),signal:ctl.signal}); // plain text body: no CORS preflight
+    let j;try{j=JSON.parse(await res.text())}catch{throw{kind:'deploy'}}
+    if(j.error)throw{kind:j.error};
+    if(!j.weeks||!j.months||!j.settings)throw{kind:'deploy'};
+    return j;
+  }finally{clearTimeout(t)}
+}
+const why=e=>e?.kind==='code'?'الرمز السري غير صحيح.':e?.kind==='deploy'?'الرابط لا يجيب كما يجب. تأكدوا أن النشر متاح لـ «Anyone».':e?.kind?'رفض الجدول الطلب: '+e.kind:'لا يوجد اتصال. ستتم المزامنة لاحقا.';
+function take(j){const n={weeks:j.weeks,months:j.months,settings:j.settings};for(const q of queue)setField(n,q);Object.assign(S,n);store('state',S);draw()}
+async function flush(){
+  if(!conn||busy)return;busy=true;clearTimeout(timer);status('جار المزامنة…');
+  const mine=conn;
+  try{
+    const sent=queue.slice(),j=await call(mine,sent);
+    if(conn===mine){queue=queue.filter(q=>!sent.includes(q));store('queue',queue);take(j);warn('');status('تمت المزامنة')}
+  }catch(e){if(conn===mine){status('محفوظ على الهاتف');if(e?.kind)warn(why(e),()=>{warn('');flush()})}}
+  busy=false;if(conn&&queue.length&&navigator.onLine){clearTimeout(timer);timer=setTimeout(flush,5000)}
+}
+addEventListener('online',flush);
+document.addEventListener('visibilitychange',()=>flush());
+
+function edit(input,kind,key,field){
+  $(input).addEventListener('input',e=>{
+    const raw=e.target.value.trim(),text=TEXT.includes(field);
+    const v=text?(raw===''?null:raw):parse(raw),bad=text?v!==null&&!/^20\d\d-(0[1-9]|1[0-2])$/.test(v):Number.isNaN(v);e.target.classList.toggle('bad',bad);if(bad){status('قيمة غير صحيحة');return}
+    change(kind,key(),field,v);draw();
+  });
+  $(input).addEventListener('blur',()=>{if(!$(input).classList.contains('bad'))draw()});
+}
+edit('w-food','weeks',()=>week,'food');edit('w-pocket','weeks',()=>week,'pocket');edit('w-pocketW','weeks',()=>week,'pocketW');
+for(const k of['help','carx','other'])edit('m-'+k,'months',()=>month,k);
+edit('m-gas','months',()=>month,'gas');edit('m-bills','months',()=>month,'bills');edit('m-saved','months',()=>month,'saved');
+$('set-list').innerHTML=FIELDS.map(([k,t,s])=>`<label for="set-${k}"><span>${t}${s?`<small>${s}</small>`:''}</span><input id="set-${k}" ${TEXT.includes(k)?'':'inputmode="decimal"'} autocomplete="off"></label>`).join('');
+for(const[k]of FIELDS)edit('set-'+k,'settings',()=>'main',k);
+const go=f=>()=>{document.activeElement?.blur();flush();f();draw()};
+$('w-prev').onclick=go(()=>week=addDays(week,-7));$('w-next').onclick=go(()=>week=addDays(week,7));
+$('m-prev').onclick=go(()=>month=addMonth(month,-1));$('m-next').onclick=go(()=>month=addMonth(month,1));
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(()=>{view=b.dataset.v;scrollTo(0,0)})()};
+
+/* ---- start ---- */
+week=monday();if(week<FIRST)week=FIRST;month=iso(new Date()).slice(0,7);if(month<'2027-01')month='2027-01';
+
+function connUI(){
+  $('c-state').textContent=conn?'مرتبط. كل تغيير يصل إلى الجدول تلقائيا.':'غير مرتبط. البيانات محفوظة على هذا الهاتف فقط.';
+  $('c-form').hidden=!!conn;$('c-off').hidden=!conn;
+}
+$('c-go').onclick=async()=>{
+  const c={url:$('c-url').value.trim(),code:$('c-code').value};
+  if(!/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(c.url)){$('c-state').textContent='الرابط غير صحيح. يجب أن يبدأ بـ script.google.com وينتهي بـ /exec.';return}
+  if(c.code.length<8){$('c-state').textContent='الرمز قصير. اكتبوا 8 أحرف على الأقل.';return}
+  $('c-go').disabled=true;$('c-state').textContent='جار الربط…';
+  try{
+    const j=await call(c,[]);
+    // What the Sheet already has wins; what only this phone has is sent to it.
+    queue=[];
+    for(const k of['weeks','months'])for(const id in S[k])for(const f in S[k][id])if(j[k][id]?.[f]===undefined)queue.push([k,id,f,S[k][id][f]]);
+    for(const f in S.settings)if(j.settings[f]===undefined)queue.push(['settings','main',f,S.settings[f]]);
+    conn=c;store('conn',conn);store('queue',queue);$('c-code').value='';take(j);connUI();flush();
+  }catch(e){$('c-state').textContent=e?.kind?why(e):'تعذر الاتصال. تحققوا من الإنترنت ومن الرابط.'}
+  $('c-go').disabled=false;
+};
+$('c-off').onclick=()=>{conn=null;queue=[];try{localStorage.removeItem('masrouf-conn')}catch{}store('queue',queue);connUI();status('')};
+
+$('b-out').onclick=async()=>{const t=JSON.stringify(S);$('b-text').value=t;try{await navigator.clipboard.writeText(t);$('b-msg').textContent='نسخت البيانات.'}catch{$('b-text').select();$('b-msg').textContent='انسخوا النص من الخانة.'}};
+$('b-in').onclick=()=>{
+  let j;try{j=JSON.parse($('b-text').value)}catch{$('b-msg').textContent='النص غير صالح.';return}
+  const full=j&&(j.weeks||j.months||j.settings)?j:{settings:j},list=[];
+  const okv=(f,v)=>TEXT.includes(f)?/^20\d\d-(0[1-9]|1[0-2])$/.test(v):num(v)!==null&&v>=0;
+  const F={weeks:['food','pocket','pocketW'],months:['gas','bills','help','carx','other','saved']};
+  for(const f in full.settings||{})if(Object.hasOwn(DEF,f)&&okv(f,full.settings[f]))list.push(['settings','main',f,full.settings[f]]);
+  for(const k in F)for(const id in full[k]||{})if((k==='weeks'?/^20\d\d-\d\d-\d\d$/:/^20\d\d-\d\d$/).test(id))for(const f of F[k])if(okv(f,full[k][id]?.[f]))list.push([k,id,f,full[k][id][f]]);
+  if(!list.length){$('b-msg').textContent='لم أجد بيانات في النص.';return}
+  list.forEach(c=>change(...c));$('b-text').value='';$('b-msg').textContent='تم استيراد '+list.length+' قيمة.';draw();
+};
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+$('install').onclick=()=>{ask?.prompt();$('install').hidden=true};
+addEventListener('appinstalled',()=>$('install').hidden=true);
+
+connUI();draw();flush();
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
